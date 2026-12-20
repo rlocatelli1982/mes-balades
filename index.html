@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes balades</title>
+<meta name="claude:search" content="Carnet de balades à pied et à vélo : on note chaque sortie (marche ou vélo, kilomètres, durée, lieu) en quelques gestes, sans GPS ni compte. Un bilan montre les kilomètres de la semaine, du mois et de l'année, un objectif annuel, les records et les coins préférés. Grands boutons, bleu nuit et orange. Ressemble à un journal de randonnée ou un compteur de kilomètres.">
+<meta name="theme-color" content="#16425b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Balades">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--c1:#16425b;--c2:#f28c28;--on1:#fff;--bg:light-dark(#ffffff,#0e1a22);--ink:light-dark(#14212b,#eef3f6);--mute:light-dark(#566673,#a7b6c0);--line:light-dark(#e1e8ed,#24343f);--card:light-dark(#f2f6f8,#16252f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#14212b;--mute:#566673;--line:#e1e8ed;--card:#f2f6f8}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+header{background:var(--c1);color:var(--on1);padding:max(16px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) 0 max(16px,4vw,env(safe-area-inset-left));position:relative;overflow:hidden}
+header svg.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:70px;pointer-events:none}
+.top{max-width:900px;margin:0 auto;position:relative}
+.top h1{font-size:clamp(32px,7vw,44px)}
+.yr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.yr b{font-size:clamp(44px,12vw,64px);font-weight:800;line-height:1}
+.yr span{opacity:.9}
+.goal{height:12px;border-radius:6px;background:#ffffff33;overflow:hidden;display:flex;max-width:520px}
+.goal i{background:var(--c2)}.goal i+i{background:#fff}
+.gl{font-size:15px;opacity:.9;margin:6px 0 0}
+nav{display:flex;gap:2px;max-width:900px;margin:18px auto 0;position:relative}
+nav button{flex:1;border:0;background:transparent;color:inherit;font:700 17px Archivo,sans-serif;padding:14px 6px;border-radius:12px 12px 0 0;cursor:pointer;min-height:50px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:18px max(16px,4vw) max(48px,env(safe-area-inset-bottom))}
+.panel{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px}
+.panel h2{font-size:26px;margin-bottom:8px}
+.mute{color:var(--mute);font-size:16px}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kind button{min-height:110px;border:3px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font:800 24px Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;gap:4px;padding:10px}
+.kind button svg{width:54px;height:54px}
+.kind button[aria-pressed=true]{border-color:var(--c1);background:var(--c1);color:var(--on1)}
+label{display:block;font-weight:700;margin:16px 0 8px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:18px Archivo,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:54px}
+textarea{min-height:80px}
+.km{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:8px;align-items:center}
+.km input{text-align:center;font-size:28px;font-weight:800}
+.km button{min-height:60px;border:0;border-radius:14px;background:var(--line);color:var(--ink);font:800 28px Archivo,sans-serif;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:46px;padding:0 16px;border:2px solid var(--line);border-radius:23px;background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--c1);background:var(--c1);color:var(--on1)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.save{width:100%;min-height:64px;border:0;border-radius:16px;background:var(--c2);color:#1a1209;font:800 22px Archivo,sans-serif;cursor:pointer;margin-top:20px}
+.btn{min-height:50px;border:0;border-radius:14px;padding:0 18px;font:700 17px Archivo,sans-serif;cursor:pointer;background:var(--line);color:var(--ink)}
+.btn.main{background:var(--c1);color:var(--on1)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--bg);border-radius:14px;padding:12px}
+.stats b{display:block;font-size:clamp(20px,5.6vw,30px);font-weight:800;line-height:1.15;white-space:nowrap}
+.stats small{display:block;color:var(--mute);font-size:14px}
+.split{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin-top:6px}
+.split span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c1)}
+.split span.v::before{background:var(--c2)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:160px;margin-top:12px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:stretch}
+.months i{display:block;background:var(--c1);border-radius:4px 4px 0 0}
+.months i.v{background:var(--c2);border-radius:0}
+.months i.v:first-child{border-radius:4px 4px 0 0}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.rec{display:grid;gap:10px}
+.rec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px}
+.rec b{font-size:22px}
+.places{display:grid;gap:10px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.pl i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.pl i span{display:block;height:100%;background:var(--c1)}
+.log{list-style:none;padding:0;margin:0}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.log .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c1);color:#fff}
+.log .ic.v{background:var(--c2);color:#1a1209}
+.log .ic svg{width:30px;height:30px}
+.log small{display:block;color:var(--mute);font-size:15px}
+.log b{font-size:20px}
+.x{border:0;background:none;color:var(--mute);font-size:24px;min-width:48px;min-height:48px;cursor:pointer}
+.empty{text-align:center;padding:20px;color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;font-weight:700;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-m" viewBox="0 0 48 48"><g fill="currentColor"><circle cx="27" cy="7" r="4.5"/><path d="M24 14c3-1 6 0 7 3l3 8 6 3-1.8 3.6-7.2-3.6-1.6-4-2 7 5 6v11h-4v-9.4l-5-5.4L21 44h-4.4l5-22-3.4 2v7h-4v-9.4z"/></g></symbol>
+  <symbol id="i-v" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="33" r="8"/><circle cx="37" cy="33" r="8"/><path d="M11 33l7-14h13l6 14M18 19l7 14h-3M31 19l-3-6h-5M14 13h7"/></g></symbol>
+</svg>
+<header>
+  <svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V44C60 20 110 26 170 40S300 14 400 34V70Z" fill="#ffffff" opacity=".07"/><path d="M0 70V56C80 40 150 46 230 56S350 44 400 50V70Z" fill="#ffffff" opacity=".07"/></svg>
+  <div class="top">
+    <h1 id="title">Mes balades</h1>
+    <div class="yr"><b id="y-km">0</b><span id="y-lab">km en 2026</span></div>
+    <div class="goal" id="goal"></div>
+    <p class="gl" id="goal-l"></p>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-v="a" aria-selected="true">Ajouter</button>
+    <button role="tab" data-v="b" aria-selected="false">Bilan</button>
+    <button role="tab" data-v="h" aria-selected="false">Sorties</button>
+    <button role="tab" data-v="r" aria-selected="false">Réglages</button>
+  </nav>
+</header>
+<main>
+  <section id="v-a">
+    <div class="panel">
+      <h2>Nouvelle sortie</h2>
+      <div class="kind" id="kind">
+        <button data-k="m" aria-pressed="true"><svg><use href="#i-m"/></svg>Marche</button>
+        <button data-k="v" aria-pressed="false"><svg><use href="#i-v"/></svg>Vélo</button>
+      </div>
+      <label for="a-km">Distance (km)</label>
+      <div class="km"><button id="km-" aria-label="Moins un kilomètre">−</button><input type="number" id="a-km" inputmode="decimal" min="0" step="0.1" placeholder="0"><button id="km+" aria-label="Plus un kilomètre">+</button></div>
+      <div class="chips" id="km-q"></div>
+      <label for="a-place">Lieu</label>
+      <input type="text" id="a-place" placeholder="Par exemple : bord de Loire, forêt, tour du lac">
+      <div class="chips" id="pl-q"></div>
+      <div class="two">
+        <div><label for="a-date">Date</label><input type="date" id="a-date"></div>
+        <div><label for="a-dur">Durée (minutes)</label><input type="number" id="a-dur" inputmode="numeric" min="0" step="5" placeholder="Facultatif"></div>
+      </div>
+      <label for="a-note">Un mot sur la sortie</label>
+      <textarea id="a-note" placeholder="Facultatif : météo, avec qui, ce qu'il a vu…"></textarea>
+      <button class="save" id="a-save">Enregistrer la sortie</button>
+    </div>
+  </section>
+
+  <section id="v-b" hidden>
+    <div class="panel">
+      <h2>En résumé</h2>
+      <div class="stats" id="b-stats"></div>
+      <div class="split"><span>Marche</span><span class="v">Vélo</span></div>
+    </div>
+    <div class="panel">
+      <h2 id="b-yt">Mois par mois</h2>
+      <div class="months" id="b-months"></div>
+      <div class="mlab"></div>
+    </div>
+    <div class="panel">
+      <h2>Mes coins préférés</h2>
+      <div class="places" id="b-places"></div>
+    </div>
+    <div class="panel">
+      <h2>Mes records</h2>
+      <div class="rec" id="b-rec"></div>
+    </div>
+  </section>
+
+  <section id="v-h" hidden>
+    <div class="panel">
+      <h2>Toutes mes sorties</h2>
+      <div class="two">
+        <div><label for="h-k">Type</label><select id="h-k"><option value="">Marche et vélo</option><option value="m">Marche</option><option value="v">Vélo</option></select></div>
+        <div><label for="h-p">Lieu</label><select id="h-p"></select></div>
+      </div>
+      <p class="mute" id="h-sum"></p>
+      <ul class="log" id="h-log"></ul>
+    </div>
+  </section>
+
+  <section id="v-r" hidden>
+    <div class="panel">
+      <h2>Mes objectifs pour l'année</h2>
+      <div class="two">
+        <div><label for="r-gm">Marche (km)</label><input type="number" id="r-gm" inputmode="numeric" min="0" step="50"></div>
+        <div><label for="r-gv">Vélo (km)</label><input type="number" id="r-gv" inputmode="numeric" min="0" step="100"></div>
+      </div>
+      <p class="mute">Mets 0 pour ne pas avoir d'objectif.</p>
+      <label for="r-name">Prénom</label><input type="text" id="r-name" placeholder="Pour afficher « Les balades de … »">
+    </div>
+    <div class="panel">
+      <h2>Sauvegarde</h2>
+      <p class="mute">Les sorties sont gardées dans ce téléphone uniquement. Copie la sauvegarde de temps en temps et garde-la dans une note ou un mail.</p>
+      <button class="btn main" id="r-copy">Copier la sauvegarde</button>
+      <label for="r-imp">Restaurer une sauvegarde</label>
+      <textarea id="r-imp" placeholder="Colle ici le texte de la sauvegarde"></textarea>
+      <p><button class="btn" id="r-restore">Restaurer</button></p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='mes-balades-v1';
+const MO=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fdate=s=>pd(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const fkm=n=>(Math.round(n*10)/10).toLocaleString('fr-FR');
+const fdur=m=>m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.out))S={name:'',gm:1000,gv:2000,out:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)};
+let view='a',kind='m';
+const sum=(a,k)=>a.filter(o=>!k||o.k===k).reduce((s,o)=>s+o.km,0);
+const year=()=>new Date().getFullYear();
+function inYear(y){return S.out.filter(o=>o.d.startsWith(y+'-'))}
+function places(){const m={};for(const o of S.out){const p=(o.p||'').trim();if(!p)continue;const k=p.toLowerCase();m[k]=m[k]||{p,n:0,km:0,last:''};m[k].n++;m[k].km+=o.km;if(o.d>m[k].last)m[k].last=o.d}return Object.values(m)}
+
+function head(){
+  const y=year(),a=inYear(y),t=sum(a),m=sum(a,'m'),v=sum(a,'v');
+  $('title').textContent=S.name?`Les balades de ${S.name}`:'Mes balades';
+  $('y-km').textContent=fkm(t);$('y-lab').textContent=`km en ${y}`;
+  const G=(+S.gm||0)+(+S.gv||0);
+  if(G){$('goal').hidden=false;$('goal').innerHTML=`<i style="width:${Math.min(100,100*m/G)}%"></i><i style="width:${Math.min(100-Math.min(100,100*m/G),100*v/G)}%"></i>`;
+    const parts=[];if(+S.gm)parts.push(`marche ${fkm(m)} / ${fkm(+S.gm)} km`);if(+S.gv)parts.push(`vélo ${fkm(v)} / ${fkm(+S.gv)} km`);$('goal-l').textContent='Objectif : '+parts.join(' · ')}
+  else{$('goal').hidden=true;$('goal-l').textContent=`${fkm(m)} km à pied · ${fkm(v)} km à vélo`}
+}
+
+function renderA(){
+  document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+  const q=kind==='m'?[3,5,8,10,15]:[15,20,30,40,60];
+  $('km-q').innerHTML=q.map(n=>`<button data-km="${n}">${n} km</button>`).join('');
+  if(!$('a-date').value)$('a-date').value=today();
+  const P=places().sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last)).slice(0,8);
+  $('pl-q').innerHTML=P.map(p=>`<button data-pl="${esc(p.p)}" aria-pressed="${$('a-place').value.trim().toLowerCase()===p.p.toLowerCase()}">${esc(p.p)}</button>`).join('');
+}
+
+function renderB(){
+  const now=new Date(),y=now.getFullYear(),ym=ymd(now).slice(0,7);
+  const wk=new Date(now);wk.setDate(now.getDate()-((now.getDay()+6)%7));const ws=ymd(wk);
+  const W=S.out.filter(o=>o.d>=ws),M=S.out.filter(o=>o.d.startsWith(ym)),Y=inYear(y);
+  const cell=(l,a)=>`<div><small>${l}</small><b>${fkm(sum(a))} km</b><small>${a.length} sortie${a.length>1?'s':''}</small></div>`;
+  $('b-stats').innerHTML=cell('Cette semaine',W)+cell('Ce mois-ci',M)+cell(`En ${y}`,Y);
+  const per=MO.map((_,i)=>{const p=y+'-'+String(i+1).padStart(2,'0');const a=S.out.filter(o=>o.d.startsWith(p));return[sum(a,'m'),sum(a,'v')]});
+  const mx=Math.max(1,...per.map(([a,b])=>a+b));
+  $('b-yt').textContent=`Mois par mois en ${y}`;
+  $('b-months').innerHTML=per.map(([m,v],i)=>`<div title="${fkm(m+v)} km"><i class="v" style="height:${100*v/mx}%"></i><i style="height:${100*m/mx}%"></i></div>`).join('');
+  document.querySelector('.mlab').innerHTML=MO.map(x=>`<span>${x}</span>`).join('');
+  const P=places().sort((a,b)=>b.n-a.n||b.km-a.km).slice(0,6),pm=Math.max(1,...P.map(p=>p.n));
+  $('b-places').innerHTML=P.length?P.map(p=>`<div class="pl"><span><b>${esc(p.p)}</b></span><span class="mute">${p.n} sortie${p.n>1?'s':''} · ${fkm(p.km)} km</span><i><span style="width:${100*p.n/pm}%"></span></i></div>`).join(''):'<p class="empty">Ses lieux apparaîtront ici dès qu\'il aura noté quelques sorties.</p>';
+  const best=k=>S.out.filter(o=>o.k===k).sort((a,b)=>b.km-a.km)[0];
+  const bm=best('m'),bv=best('v');
+  const bestMonth=(()=>{const m={};for(const o of S.out){const k=o.d.slice(0,7);m[k]=(m[k]||0)+o.km}const e=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return e})();
+  const rec=[];
+  if(bm)rec.push(['Plus longue marche',`${fkm(bm.km)} km`,`${fdate(bm.d)}${bm.p?' · '+bm.p:''}`]);
+  if(bv)rec.push(['Plus longue sortie à vélo',`${fkm(bv.km)} km`,`${fdate(bv.d)}${bv.p?' · '+bv.p:''}`]);
+  if(bestMonth){const [yy,mm]=bestMonth[0].split('-').map(Number);rec.push(['Meilleur mois',`${fkm(bestMonth[1])} km`,new Date(yy,mm-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})])}
+  $('b-rec').innerHTML=rec.length?rec.map(([l,v,d])=>`<div><span>${l}<br><small class="mute">${esc(d)}</small></span><b>${v}</b></div>`).join(''):'<p class="empty">Ses records s\'afficheront ici.</p>';
+}
+
+function renderH(){
+  const P=places().sort((a,b)=>a.p.localeCompare(b.p)),cur=$('h-p').value;
+  $('h-p').innerHTML='<option value="">Tous les lieux</option>'+P.map(p=>`<option value="${esc(p.p.toLowerCase())}"${cur===p.p.toLowerCase()?' selected':''}>${esc(p.p)}</option>`).join('');
+  const k=$('h-k').value,pl=$('h-p').value;
+  const L=S.out.filter(o=>(!k||o.k===k)&&(!pl||(o.p||'').trim().toLowerCase()===pl)).sort((a,b)=>b.d.localeCompare(a.d)||b.t-a.t);
+  $('h-sum').textContent=L.length?`${L.length} sortie${L.length>1?'s':''} · ${fkm(sum(L))} km`:'';
+  $('h-log').innerHTML=L.length?L.map(o=>`<li><span class="ic ${o.k}"><svg><use href="#i-${o.k}"/></svg></span>
+    <div><b>${fkm(o.km)} km</b> ${o.k==='m'?'à pied':'à vélo'}${o.dur?' · '+fdur(o.dur):''}<small>${esc(fdate(o.d))}${o.p?' · '+esc(o.p):''}</small>${o.n?`<small>${esc(o.n)}</small>`:''}</div>
+    <button class="x" data-del="${o.id}" aria-label="Supprimer la sortie">×</button></li>`).join(''):'<li class="empty" style="display:block">Aucune sortie pour l\'instant. Elles s\'afficheront ici.</li>';
+}
+
+function renderR(){$('r-gm').value=S.gm;$('r-gv').value=S.gv;$('r-name').value=S.name||''}
+
+function render(){head();for(const v of['a','b','h','r'])$('v-'+v).hidden=view!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  ({a:renderA,b:renderB,h:renderH,r:renderR})[view]();}
+
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render();scrollTo(0,0)}});
+$('kind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){kind=b.dataset.k;renderA()}});
+const kmv=()=>parseFloat(String($('a-km').value).replace(',','.'))||0;
+$('km-').onclick=()=>{$('a-km').value=Math.max(0,Math.round((kmv()-1)*10)/10)};
+$('km+').onclick=()=>{$('a-km').value=Math.round((kmv()+1)*10)/10};
+$('km-q').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(b)$('a-km').value=b.dataset.km});
+$('pl-q').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){$('a-place').value=b.dataset.pl;renderA()}});
+$('a-place').addEventListener('input',renderA);
+$('a-save').onclick=()=>{const km=kmv();if(!km){toast('Indique la distance en km');$('a-km').focus();return}
+  S.out.push({id:Date.now().toString(36),t:Date.now(),k:kind,km,p:$('a-place').value.trim(),d:$('a-date').value||today(),dur:parseInt($('a-dur').value)||0,n:$('a-note').value.trim()});
+  save();toast(`${fkm(km)} km ${kind==='m'?'à pied':'à vélo'} enregistrés. Bravo !`);
+  $('a-km').value='';$('a-dur').value='';$('a-note').value='';$('a-place').value='';$('a-date').value=today();render()};
+$('h-k').addEventListener('change',renderH);$('h-p').addEventListener('change',renderH);
+$('h-log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sûr ?';b.style.fontSize='15px';return}
+  S.out=S.out.filter(o=>o.id!==b.dataset.del);save();head();renderH();toast('Sortie supprimée')});
+$('r-gm').addEventListener('input',e=>{S.gm=Math.max(0,parseInt(e.target.value)||0);save();head()});
+$('r-gv').addEventListener('input',e=>{S.gv=Math.max(0,parseInt(e.target.value)||0);save();head()});
+$('r-name').addEventListener('input',e=>{S.name=e.target.value.trim();save();head()});
+$('r-copy').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Sauvegarde copiée')}catch(e){$('r-imp').value=t;$('r-imp').select();toast('Copie le texte affiché dans le cadre')}};
+$('r-restore').onclick=()=>{try{const d=JSON.parse($('r-imp').value);if(!Array.isArray(d.out))throw 0;S=d;save();$('r-imp').value='';render();toast('Sauvegarde restaurée')}catch(e){toast('Ce texte n\'est pas une sauvegarde valide')}};
+
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
